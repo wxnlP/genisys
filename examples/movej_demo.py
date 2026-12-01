@@ -30,6 +30,11 @@ import sys
 
 import requests
 
+if __package__:
+    from .cli_args import NumericListParser
+else:
+    from cli_args import NumericListParser
+
 # ---------------------------------------------------------------------------
 # RPC endpoint
 # ---------------------------------------------------------------------------
@@ -73,7 +78,7 @@ def parse_joint_list(value, count=JOINT_COUNT):
 
 
 def build_parser():
-    parser = argparse.ArgumentParser(
+    parser = NumericListParser(
         description="MoveJ Demo — 关节空间点到点运动（关节角单位: 度）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(

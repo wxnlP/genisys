@@ -39,6 +39,11 @@ import sys
 
 import requests
 
+if __package__:
+    from .cli_args import NumericListParser
+else:
+    from cli_args import NumericListParser
+
 # ---------------------------------------------------------------------------
 # RPC endpoint
 # ---------------------------------------------------------------------------
@@ -137,7 +142,7 @@ def resolve_force(value):
 
 
 def build_parser():
-    parser = argparse.ArgumentParser(
+    parser = NumericListParser(
         description="Gripper Demo — 夹爪位置控制 (--pos) / 力控抓取 (--force)",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(

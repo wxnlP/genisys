@@ -31,6 +31,11 @@ import sys
 
 import requests
 
+if __package__:
+    from .cli_args import NumericListParser
+else:
+    from cli_args import NumericListParser
+
 # ---------------------------------------------------------------------------
 # RPC endpoint
 # ---------------------------------------------------------------------------
@@ -102,7 +107,7 @@ def parse_pose(value):
 # 命令行
 # ---------------------------------------------------------------------------
 def build_parser():
-    parser = argparse.ArgumentParser(
+    parser = NumericListParser(
         description="MoveJPose Demo — 目标位姿的点到点运动 (位置 m, 姿态 ZYX 欧拉角 度)",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
